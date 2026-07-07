@@ -1,0 +1,95 @@
+﻿<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Application éducative pour pratiquer la négation en français avec une roue de phrases."
+    />
+    <title>Roue de la négation en français</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Français · négation</p>
+          <h1>Roue de la négation</h1>
+        </div>
+        <div class="scoreboard" aria-live="polite">
+          <span id="remainingCount">20</span>
+          <small>phrases actives</small>
+        </div>
+      </header>
+
+      <section class="activity-layout" aria-label="Pratique de la négation en français">
+        <div class="wheel-panel">
+          <div class="wheel-stage">
+            <div class="pointer" aria-hidden="true"></div>
+            <canvas
+              id="wheelCanvas"
+              width="760"
+              height="760"
+              role="img"
+              aria-label="Roue avec des phrases affirmatives en français"
+            ></canvas>
+            <button id="spinButton" class="spin-button" type="button">Tourner</button>
+          </div>
+        </div>
+
+        <aside class="practice-panel">
+          <div class="status-row">
+            <span id="tenseTag" class="tense-tag">Présent + passé composé</span>
+            <span id="roundStatus">0 / 20 terminées</span>
+          </div>
+
+          <section class="prompt-box" aria-live="polite">
+            <p class="label">Phrase affirmative</p>
+            <p id="selectedSentence" class="selected-sentence">Tourne la roue pour commencer.</p>
+          </section>
+
+          <div class="footer-actions">
+            <p id="feedback" class="side-feedback" aria-live="polite"></p>
+            <button id="resetButton" class="quiet-button" type="button">Recommencer</button>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <section id="answerModal" class="modal-overlay is-hidden" aria-modal="true" role="dialog" aria-labelledby="modalTitle">
+      <div class="modal-card">
+        <div class="modal-header">
+          <div>
+            <p id="modalTense" class="tense-tag">Présent</p>
+            <h2 id="modalTitle">Écris la phrase négative</h2>
+          </div>
+        </div>
+
+        <section class="modal-prompt" aria-live="polite">
+          <p class="label">Phrase affirmative</p>
+          <p id="modalSentence" class="modal-sentence"></p>
+        </section>
+
+        <label class="answer-field" for="studentAnswer">
+          <span>Phrase négative</span>
+          <textarea
+            id="studentAnswer"
+            rows="4"
+            placeholder="Écris la phrase négative en français"
+            disabled
+          ></textarea>
+        </label>
+
+        <div class="button-row">
+          <button id="checkButton" type="button" disabled>Vérifier</button>
+          <button id="removeButton" class="secondary-button" type="button" disabled>Retirer</button>
+        </div>
+
+        <div id="modalFeedback" class="feedback" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <script src="game.js"></script>
+  </body>
+</html>
